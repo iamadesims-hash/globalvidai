@@ -1,0 +1,53 @@
+globalvidai/                          ← Root Folder (in Documents)
+├── app/
+│   ├── api/
+│   │   ├── generate/
+│   │   │   └── route.ts
+│   │   ├── stripe/
+│   │   │   └── checkout/
+│   │   │       └── route.ts
+│   │   └── webhooks/
+│   │       ├── stripe/
+│   │       │   └── route.ts
+│   │       └── paystack/
+│   │           └── route.ts
+│   ├── affiliate/
+│   │   ├── page.tsx
+│   │   └── withdraw/
+│   │       └── page.tsx
+│   ├── dashboard/
+│   │   └── page.tsx
+│   ├── login/
+│   │   └── page.tsx
+│   ├── pricing/
+│   │   └── page.tsx
+│   ├── reset-password/
+│   │   └── page.tsx
+│   ├── signup/
+│   │   └── page.tsx
+│   ├── subscription/
+│   │   └── page.tsx
+│   ├── top-up/
+│   │   └── page.tsx
+│   ├── usage/
+│   │   └── page.tsx
+│   ├── layout.tsx
+│   └── page.tsx                      ← Marketing Landing Page
+├── components/
+│   ├── PaystackCheckout.tsx
+│   ├── StripeCheckout.tsx
+│   └── VideoPreview.tsx
+├── lib/
+│   ├── supabase.ts
+│   ├── i18n.tsx                      ← Language + Dark Mode
+│   ├── credits.ts
+│   └── ffmpegWorker.ts
+├── public/
+│   └── default-music.mp3             ← (Optional sample music)
+├── middleware.ts
+├── next.config.mjs
+├── tailwind.config.ts
+├── tsconfig.json
+├── package.json
+├── .env.local
+└── README.md
