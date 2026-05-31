@@ -16,21 +16,26 @@ export async function middleware(request: NextRequest) {
 
   const { data: { user } } = await supabase.auth.getUser();
 
-  if (!user) {
-    const protectedPaths = ['/dashboard', '/usage', '/admin'];
-    if (protectedPaths.some(path => request.nextUrl.pathname.startsWith(path))) {
-      const redirectUrl = new URL('/login', request.url);
-      redirectUrl.searchParams.set('redirect', request.nextUrl.pathname);
-      return NextResponse.redirect(redirectUrl);
-    }
+  // Protected routes
+  const protectedPaths = ['/dashboard', '/usage', '/top-up', '/affiliate', '/subscription', '/admin'];
+  const isProtectedPath = protectedPaths.some(path => 
+    request.nextUrl.pathname.startsWith(path)
+  );
+
+  if (isProtectedPath && !user) {
+    const redirectUrl = new URL('/login', request.url);
+    redirectUrl.searchParams.set('redirect', request.nextUrl.pathname);
+    return NextResponse.redirect(redirectUrl);
   }
 
-  // Admin-only protection
+  // Admin only
   if (request.nextUrl.pathname.startsWith('/admin')) {
+    if (!user) return NextResponse.redirect(new URL('/login', request.url));
+
     const { data: profile } = await supabase
       .from('profiles')
       .select('role')
-      .eq('id', user?.id)
+      .eq('id', user.id)
       .single();
 
     if (!profile || profile.role !== 'admin') {
@@ -42,5 +47,14 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/dashboard/:path*', '/usage/:path*', '/admin/:path*', '/login', '/signup'],
+  matcher: [
+    '/dashboard/:path*',
+    '/admin/:path*',
+    '/usage/:path*',
+    '/top-up/:path*',
+    '/affiliate/:path*',
+    '/subscription/:path*',
+    '/login',
+    '/signup'
+  ],
 };
